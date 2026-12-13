@@ -1,0 +1,36 @@
+title: Chili (Super Bowl)
+category: Dinner
+source: { name: Allrecipes }
+saved_copy: "https://drive.google.com/file/d/1CZSGCD6VRRi_Duzcosu3EjiJdeX_j99o/view"
+serves: 10
+ingredients:
+  - section: Produce
+    items:
+      - 2 onions
+      - 1 green bell pepper
+      - 2 cloves garlic
+  - section: Meat
+    items:
+      - 2 lb ground beef
+  - section: Pantry & cans
+    items:
+      - 2 (16 oz) cans kidney beans
+      - 2 (14.5 oz) cans diced tomatoes
+      - 1 (8 oz) can tomato sauce
+  - section: Dairy
+    items:
+      - 1/2 cup shredded cheddar | For topping
+  - section: Check the pantry
+    items:
+      - 3 Tbsp chili powder
+      - item: 1/2 Tbsp cayenne
+        note: At least half of the original 1 Tbsp
+        changed: true
+      - 2 tsp salt
+      - 1 tsp black pepper
+notes:
+  - Use at most half the cayenne.
+method:
+  - Brown the beef in a skillet over medium-high heat, about 7 min, and drain the fat.
+  - Put everything except the cheese in the slow cooker. Drain the diced tomatoes and rinse the beans first.
+  - Cook on low 10 hours or high 4 hours. Top with cheddar.

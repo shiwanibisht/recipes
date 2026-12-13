@@ -1,0 +1,35 @@
+title: Tomato Soup
+category: Dinner
+source: { name: Budget Bytes, url: "https://www.budgetbytes.com/tomato-herb-soup/" }
+saved_copy: "https://drive.google.com/file/d/1qN4wDni1t6vEahVsHzzIMmCUxx7xR5al/view"
+serves: 5
+default_scale: 2
+scale_note: Double it for a week of meals.
+ingredients:
+  - section: Produce
+    items:
+      - 2 cloves garlic
+  - section: Pantry & cans
+    items:
+      - 1 (6 oz) can tomato paste
+      - 1 (28 oz) can crushed tomatoes
+      - 3 cups vegetable broth
+  - section: Check the pantry
+    items:
+      - 1/4 cup olive oil
+      - 1/2 tsp dried oregano
+      - 1/2 tsp dried basil
+      - item: 1/4 tsp dried thyme
+        note: Half of the original ½ tsp
+        changed: true
+      - 1/4 tsp dried rosemary
+      - 1 pinch crushed red pepper
+      - 1/4 tsp black pepper
+      - 1 Tbsp brown sugar
+notes:
+  - Double the recipe for 1 week of meals.
+  - Use half the thyme.
+method:
+  - Mince the garlic and put it in a pot with the olive oil, herbs, red pepper and black pepper. Sauté on medium-low about 2 min.
+  - Add the tomato paste and brown sugar and cook, stirring, 3–5 min, until the paste turns a darker red.
+  - Whisk in the crushed tomatoes and broth until smooth. Heat through on medium.

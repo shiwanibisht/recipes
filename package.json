@@ -1,0 +1,13 @@
+{
+  "name": "recipes",
+  "private": true,
+  "type": "module",
+  "description": "Our recipes, with the changes we make, as a static site.",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs && npx --yes http-server _site -p 8080"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}

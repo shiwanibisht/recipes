@@ -1,0 +1,33 @@
+title: Cajun Chicken Alfredo
+category: Dinner
+source: { name: Tasty, url: "https://tasty.co/recipe/cajun-chicken-alfredo" }
+serves: 4
+ingredients:
+  - section: Produce
+    items:
+      - 3 cloves garlic
+      - 1/4 cup fresh parsley
+  - section: Meat
+    items:
+      - 2 chicken breasts
+      - 1 cup cooked sausage, sliced
+  - section: Dairy
+    items:
+      - item: 1 cup heavy whipping cream
+        note: Half of the original 2 cups. The full amount is too creamy.
+        changed: true
+      - 1 cup grated Parmesan
+  - section: Pantry
+    items:
+      - 4 cups cooked penne | About 8 oz dry
+  - section: Check the pantry
+    items:
+      - 3 Tbsp olive oil
+      - 1 Tbsp Cajun seasoning
+notes:
+  - It's too creamy as written, so we use half the heavy whipping cream.
+method:
+  - Cook the penne.
+  - Heat the oil over high heat. Cook the garlic, sliced sausage and thinly sliced chicken until the chicken is no longer pink.
+  - Stir in the Cajun seasoning, then the cream, and bring to a boil.
+  - Add the penne, then the Parmesan and parsley, and stir until the sauce coats the pasta.

@@ -1,0 +1,36 @@
+title: Pad Kee Mao
+category: Dinner
+source: { name: NYT Cooking, url: "https://cooking.nytimes.com/recipes/1016835-pad-kee-mao" }
+ingredients:
+  - section: Produce
+    items:
+      - 6 cloves garlic
+      - 5 bird's eye chiles
+      - 1/2 cup sliced onion
+      - 1/2 cup sliced bell peppers
+      - 2 handfuls holy basil leaves | Or Thai basil, in a pinch
+  - section: Meat
+    items:
+      - 1 lb ground pork
+  - section: Asian market
+    items:
+      - 12 oz fresh rice noodles
+      - item: 4 Tbsp fish sauce
+        note: Original amount. Use a little less, it's too salty.
+        changed: true
+      - item: 2 Tbsp dark sweet soy sauce (kecap manis)
+        note: Original amount. Use a little less, it's too salty.
+        changed: true
+  - section: Check the pantry
+    items:
+      - 1 tsp rice vinegar
+      - 3 Tbsp vegetable oil
+notes:
+  - The amounts here are the original recipe's. It comes out too salty, so use a little less fish sauce and kecap manis.
+questions:
+  - How much less fish sauce and kecap manis? Taste as you go and write down what works.
+method:
+  - Mix the fish sauce, soy sauce and vinegar.
+  - Cook the garlic (with the chiles) and onion in the oil for a minute.
+  - Add the pork and a splash of the sauce. When the pork is cooked, add the noodles, peppers and the rest of the sauce.
+  - When the noodles are cooked through, stir in the basil and serve.

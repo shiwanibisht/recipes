@@ -1,0 +1,32 @@
+title: Potato Soup (Loaded)
+category: Dinner
+source: { name: Tasty, url: "https://tasty.co/recipe/slow-cooker-loaded-potato-soup" }
+serves: 6
+ingredients:
+  - section: Produce
+    items:
+      - 4 cups peeled, chopped potatoes | About 2 lb
+      - 3/4 cup diced onion
+      - scallions | For serving
+  - section: Meat
+    items:
+      - bacon | For serving
+  - section: Dairy
+    items:
+      - 4 Tbsp butter
+      - 1 1/2 cups heavy cream
+      - 1/4 cup sour cream
+      - shredded cheese | For serving
+  - section: Pantry
+    items:
+      - 4 cups chicken broth
+  - section: Check the pantry
+    items:
+      - 1/4 cup flour
+      - 1/2 Tbsp salt
+      - 1/2 Tbsp pepper
+method:
+  - Put the potatoes, onion, broth, salt and pepper in the slow cooker. Cook on low 6 hours or high 4.
+  - In a saucepan, whisk the butter, flour, cream and sour cream over heat until thick.
+  - Stir it into the slow cooker, cover, and cook 30 min more on low.
+  - Serve topped with cheese, crumbled bacon and scallions.

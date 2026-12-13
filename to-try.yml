@@ -1,0 +1,10 @@
+# Recipes we want to try. Each needs a name; url and note are optional.
+- name: Pork Belly Sisig
+  url: "https://us.gozney.com/blogs/recipes/pork-belly-sisig"
+- name: Mapo Ragu
+  url: "https://cooking.nytimes.com/recipes/1018404-mapo-ragu"
+- name: Vegan Richa one-pot meals
+  url: "https://www.veganricha.com/category/one-pot-meals/"
+  note: Complicated
+- name: Barley
+- name: Thai basil eggplant
