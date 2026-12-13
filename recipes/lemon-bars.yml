@@ -1,3 +1,20 @@
 title: Lemon Bars
 category: Dessert
 source: { name: Allrecipes, url: "https://www.allrecipes.com/recipe/25091/lemon-square-bars/" }
+serves: 24
+serves_unit: bars
+ingredients:
+  - section: Produce
+    items:
+      - 5 lemons | For ⅔ cup juice and 1 Tbsp zest
+  - section: Dairy & eggs
+    items:
+      - 1 cup butter | 2 sticks
+      - 4 large eggs
+  - section: Check the pantry
+    items:
+      - 2 1/2 cups all-purpose flour | 2¼ cups (sifted) for the crust, ¼ cup for the filling
+      - 2 cups white sugar
+      - 1/2 cup confectioners' sugar
+      - 1 tsp baking powder
+      - 1/2 tsp salt
