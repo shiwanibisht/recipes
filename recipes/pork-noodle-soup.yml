@@ -1,5 +1,32 @@
 title: Pork Noodle Soup with Ginger & Toasted Garlic
 category: Dinner
 source: { name: NYT Cooking, url: "https://cooking.nytimes.com/recipes/1020927-pork-noodle-soup-with-ginger-and-toasted-garlic" }
+serves: 4
+scale_note: The original says 4 to 6 servings.
+ingredients:
+  - section: Produce
+    items:
+      - 8 cloves garlic
+      - item: 1 large bunch spinach
+        note: Instead of pea leaves
+        changed: true
+      - 1 (1½-inch) piece fresh ginger | For 1 Tbsp grated
+      - item: 1/2 medium onion
+        note: Optional. We skip the green onions.
+        changed: true
+      - 1 cup cilantro | About 1 bunch
+  - section: Meat
+    items:
+      - 1 lb ground pork
+  - section: Pantry
+    items:
+      - 4 cups chicken broth
+      - 6 oz rice noodles
+  - section: Check the pantry
+    items:
+      - 3 Tbsp neutral oil
+      - 1 1/2 tsp red pepper flakes, plus more
+      - 3 Tbsp soy sauce or tamari
+      - kosher salt and black pepper
 notes:
   - Used spinach instead of pea leaves and no green onions, and it was fine.
