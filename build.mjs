@@ -84,7 +84,7 @@ function page({ title, body, script, depth = 0, bodyAttrs = '' }) {
 <main class="wrap">
 ${body}
 </main>
-${script ? `<script src="${up}assets/${script}"></script>` : ''}
+${[].concat(script || []).map((f) => `<script src="${up}assets/${f}"></script>`).join('\n')}
 </body>
 </html>
 `;
@@ -98,7 +98,7 @@ function qtyHtml(it) {
   return `<strong class="qty" data-q1="${it.q1 * it.mult}"${base2 != null ? ` data-q2="${base2}"` : ''}>${shown}</strong> `;
 }
 
-function recipePage(r) {
+function recipeSections(r) {
   const sections = (r.ingredients || []).map((sec) => {
     const items = (sec.items || []).map((raw) => parseItem(raw, r._file));
     return { title: sec.section || 'Ingredients', items };
@@ -110,6 +110,11 @@ function recipePage(r) {
     while (seen.has(id)) id = `${it.id}-${n++}`;
     it.id = id; seen.add(id);
   }));
+  return sections;
+}
+
+function recipePage(r) {
+  const sections = r._sections;
   const total = sections.reduce((a, s) => a + s.items.length, 0);
   const scalable = sections.some((s) => s.items.some((it) => it.q1 != null));
   const def = Number(r.default_scale || 1);
@@ -134,7 +139,8 @@ function recipePage(r) {
 <p>Ingredients aren't on the site yet. ${src.url || r.saved_copy ? 'Use the original recipe for now, and add them to' : 'Add them to'} <code>recipes/${esc(r._slug)}.yml</code>.</p>
 </section>`;
   } else {
-    list = `<section class="card" aria-labelledby="list-h">
+    list = `<div class="week-row"><button type="button" class="btn week-btn" data-week aria-pressed="false">Add to this week</button><a href="week.html" class="week-go" data-week-go hidden>See this week's list →</a></div>
+<section class="card" aria-labelledby="list-h">
 <div class="card-head"><h2 id="list-h">Shopping list</h2><span class="count"><span data-done>0</span> of ${total}</span></div>
 <div class="bar"><div class="bar-fill" data-bar></div></div>
 ${sections.map((s) => `<h3>${esc(s.title)}</h3>
@@ -171,7 +177,7 @@ ${method}`;
   return page({
     title: r.title,
     body,
-    script: total ? 'recipe.js' : '',
+    script: total ? ['store.js', 'recipe.js'] : '',
     bodyAttrs: ` data-slug="${esc(r._slug)}" data-default-scale="${def}" data-total="${total}"`
   });
 }
@@ -181,6 +187,7 @@ function indexPage(recipes, toTry) {
   const body = `<header class="head">
 <h1>Our recipes</h1>
 <p class="muted">The ones we cook again, with the changes we make.</p>
+<a class="week-link" href="week.html"><span>This week's shopping list</span><span class="tag" data-week-count hidden></span></a>
 </header>
 <div class="finder">
 <label for="q" class="label">Find a recipe</label>
@@ -203,7 +210,42 @@ ${toTry && toTry.length ? `<section class="group to-try" data-group="To try">
 ${toTry.map((t) => `<li data-name="${esc(String(t.name).toLowerCase())}">${t.url ? `<a href="${esc(t.url)}"><span class="name">${esc(t.name)} ↗</span></a>` : `<span class="row-text"><span class="name">${esc(t.name)}</span></span>`}${t.note ? `<span class="sub">${esc(t.note)}</span>` : ''}</li>`).join('\n')}
 </ul>
 </section>` : ''}`;
-  return page({ title: 'Our recipes', body, script: 'home.js' });
+  return page({ title: 'Our recipes', body, script: ['store.js', 'home.js'] });
+}
+
+function weekPage() {
+  const body = `<a class="back" href="index.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>All recipes</a>
+<header class="head">
+<h1>This week</h1>
+<p class="muted">The recipes you've added on this phone, each with its own shopping list. Tick things off at home and at the store.</p>
+</header>
+<div data-week-list><p class="muted">Loading…</p></div>
+<div class="week-foot" data-week-foot hidden>
+<p class="muted small">Saved on this phone only. Clears <span data-week-expiry>4 days after you start the week</span>.</p>
+<button type="button" class="btn" data-new-week>Start new week</button>
+</div>`;
+  return page({ title: 'This week', body, script: ['store.js', 'week.js'] });
+}
+
+function recipeData(recipes) {
+  return recipes.filter((r) => r._sections.some((s) => s.items.length)).map((r) => ({
+    slug: r._slug,
+    title: r.title,
+    serves: r.serves || null,
+    serves_unit: r.serves_unit || 'servings',
+    default_scale: Number(r.default_scale || 1),
+    sections: r._sections.map((s) => ({
+      title: s.title,
+      items: s.items.map((it) => {
+        const o = { id: it.id, text: it.rest };
+        if (it.q1 != null) o.q1 = it.q1 * it.mult;
+        if (it.q2 != null) o.q2 = it.q2 * it.mult;
+        if (it.note) o.note = it.note;
+        if (it.changed) o.changed = true;
+        return o;
+      })
+    }))
+  }));
 }
 
 // ---- main ---------------------------------------------------------------
@@ -216,6 +258,7 @@ function build() {
     r._slug = f.replace(/\.ya?ml$/, '');
     if (!r.title) throw new Error(`${r._file}: missing title`);
     if (!CATEGORIES.includes(r.category)) throw new Error(`${r._file}: category must be one of ${CATEGORIES.join(', ')} (got "${r.category}")`);
+    r._sections = recipeSections(r);
     return r;
   }).sort((a, b) => a.title.localeCompare(b.title));
   const toTryPath = path.join(ROOT, 'to-try.yml');
@@ -226,6 +269,8 @@ function build() {
   for (const f of fs.readdirSync(path.join(ROOT, 'assets'))) fs.copyFileSync(path.join(ROOT, 'assets', f), path.join(OUT, 'assets', f));
   fs.writeFileSync(path.join(OUT, 'index.html'), indexPage(recipes, toTry));
   for (const r of recipes) fs.writeFileSync(path.join(OUT, `${r._slug}.html`), recipePage(r));
+  fs.writeFileSync(path.join(OUT, 'week.html'), weekPage());
+  fs.writeFileSync(path.join(OUT, 'recipes.json'), JSON.stringify(recipeData(recipes)));
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
   const missing = recipes.filter((r) => !(r.ingredients || []).length).map((r) => r._slug);
   console.log(`Built ${recipes.length} recipes into _site/` + (missing.length ? `\nNo ingredients yet: ${missing.join(', ')}` : ''));

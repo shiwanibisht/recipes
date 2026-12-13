@@ -91,3 +91,18 @@ h2 { margin: 0 0 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.01e
   .back, .scale .pills, .card-foot .btn, .bar { display: none; }
   .card { border: none; }
 }
+
+/* this week */
+.week-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: -12px; }
+.week-btn { font-weight: 600; }
+.week-btn[aria-pressed="true"] { background: var(--accent-wash); border-color: var(--accent); color: var(--accent-dark); }
+.week-go { font-size: 15px; font-weight: 500; }
+.week-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; color: var(--ink); font-weight: 600; }
+.week-link:hover { border-color: var(--accent); color: var(--accent-dark); }
+.card-meta { margin: -6px 18px 10px; font-size: 14px; color: var(--muted); }
+.recipe-link { color: var(--ink); text-decoration: none; }
+.recipe-link:hover { color: var(--accent); text-decoration: underline; }
+.week-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.week-foot p { flex: 1 1 220px; }
+.empty-list p + p { margin-top: 8px; }
+[data-week-list] { display: flex; flex-direction: column; gap: 24px; }

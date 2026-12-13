@@ -1,8 +1,11 @@
 # Our recipes
 
 The recipes we cook again, with the changes we make. Each recipe page has a
-shopping list you can tick off while you shop. Ticks are saved in your browser
-for that recipe and clear 4 days after the first tick.
+shopping list you can tick off while you shop. Tap **Add to this week** on the
+recipes you're making, and the **This week** page shows all their shopping lists
+together, one per recipe. Everything is saved in your own browser only: each
+recipe's ticks (and its place in the week) clear 4 days after you start, or
+when you tap **Start new week**.
 
 ## Editing a recipe
 
