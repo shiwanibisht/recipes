@@ -124,7 +124,7 @@ function recipePage(r) {
 
   const servesHtml = r.serves
     ? `<strong class="makes">Makes <span data-serves="${Number(r.serves)}">${fmt(Number(r.serves) * def)}</span> ${esc(r.serves_unit || 'servings')}</strong>`
-    : '<span class="makes">Servings not listed yet</span>';
+    : (r.serves === false ? '' : '<span class="makes">Servings not listed yet</span>');
   const scaleNote = [servesHtml, r.scale_note ? esc(r.scale_note) : ''].filter(Boolean).join(' · ');
 
   let list;
@@ -162,7 +162,7 @@ ${!scalable && r.serves ? `<p class="muted small"><strong class="makes">Makes ${
 ${scalable ? `<section aria-labelledby="scale-h" class="scale">
 <h2 id="scale-h" class="label">Batch size</h2>
 <div class="pills">${scales.map((s) => `<button type="button" class="pill" data-scale="${s}" aria-pressed="${s === def}">${fmt(s)}×</button>`).join('')}</div>
-<p class="muted small">${scaleNote}</p>
+${scaleNote ? `<p class="muted small">${scaleNote}</p>` : ''}
 </section>` : ''}
 ${list}
 ${listBlock('Our changes', r.notes)}

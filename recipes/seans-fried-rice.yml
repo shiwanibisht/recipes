@@ -1,6 +1,7 @@
 title: Sean's Fried Rice
 category: Dinner
 tags: [sean]
+serves: false
 ingredients:
   - section: Meat
     items:
