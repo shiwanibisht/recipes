@@ -2,6 +2,25 @@ title: Meatloaf (Rempel Family)
 category: Dinner
 source: { name: Allrecipes, url: "https://www.allrecipes.com/recipe/20675/rempel-family-meatloaf/" }
 tags: [jackie]
+serves: 6
+ingredients:
+  - section: Meat
+    items:
+      - item: 1 1/2 lb lean ground beef
+        note: Get the leanest you can find
+        changed: true
+  - section: Dairy & eggs
+    items:
+      - 3/4 cup shredded cheddar
+      - 2 eggs
+  - section: Pantry
+    items:
+      - 1/2 cup crushed buttery round crackers | Like Ritz, about 12
+      - 1 (1 oz) package dry onion soup mix
+  - section: Check the pantry
+    items:
+      - 1/4 cup ketchup
+      - 2 Tbsp steak sauce
 notes:
   - Get the leanest ground beef possible.
   - We liked this one more than Jackie's Special Meatloaf.
