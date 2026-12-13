@@ -1,6 +1,27 @@
 title: Carnitas
 category: Dinner
 source: { name: Allrecipes, url: "https://www.allrecipes.com/recipe/219048/pork-carnitas/" }
+serves: 12
+ingredients:
+  - section: Produce
+    items:
+      - 1 onion
+      - 1 clove garlic
+      - 2 limes | For 3 Tbsp juice
+  - section: Meat
+    items:
+      - 4 lb pork shoulder
+  - section: Pantry & cans
+    items:
+      - 4 (14.5 oz) cans chicken broth
+  - section: Check the pantry
+    items:
+      - 1/4 cup vegetable oil
+      - 3 Tbsp kosher salt
+      - 1 Tbsp chili powder
+      - 1/2 tsp dried oregano
+      - 1/2 tsp ground cumin
 notes:
   - Perfect in the slow cooker on low for 8 hours.
   - It loses moisture in the oven, so skip that step.
+method_note: Follow the original recipe, but cook it in the slow cooker on low for 8 hours and skip the oven step.
