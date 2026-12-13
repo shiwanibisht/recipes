@@ -1,6 +1,33 @@
 title: Soondubu Jjigae
 category: Dinner
 source: { name: Serious Eats, url: "https://www.seriouseats.com/soondubu-jjigae-korean-soft-tofu-stew-recipe" }
+ingredients:
+  - section: Produce
+    items:
+      - 6 scallions
+      - 4 cloves garlic
+  - section: Meat
+    items:
+      - item: 1/2 lb bacon
+        note: Instead of H-Mart pork belly slices
+        changed: true
+  - section: Dairy & eggs
+    items:
+      - 4 eggs
+  - section: Asian market
+    items:
+      - 1 (4-inch) piece kombu
+      - item: miso
+        note: Instead of the dried anchovies, to taste
+        changed: true
+      - 2 cups very fermented kimchi, with juice
+      - 2 Tbsp gochujang
+      - 2-4 Tbsp gochugaru | To taste
+      - 24 oz soft silken tofu
+  - section: Check the pantry
+    items:
+      - 1 Tbsp vegetable oil
+      - 1 Tbsp light soy sauce
 notes:
   - Use bacon instead of H-Mart pork belly slices.
   - Used miso instead of anchovies and it was fine.
