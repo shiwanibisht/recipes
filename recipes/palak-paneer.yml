@@ -1,5 +1,6 @@
 title: Palak Paneer
 category: Dinner
+meatless: true
 source: { name: Allrecipes, url: "http://allrecipes.com/recipe/228957/authentic-saag-paneer/" }
 serves: 4
 ingredients:

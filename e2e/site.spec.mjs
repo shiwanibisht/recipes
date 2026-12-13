@@ -213,6 +213,38 @@ test.describe('home page', () => {
     await expect(page.locator('[data-group="Dessert"]')).toBeVisible();
   });
 
+  test('meat / meatless filter', async ({ page }) => {
+    const data = JSON.parse(fs.readFileSync(new URL('../_site/recipes.json', import.meta.url), 'utf8'));
+    await page.goto('index.html');
+    const rows = page.locator('[data-group]:not(.to-try) .rows li:visible');
+    await page.locator('[data-diet="meatless"]').click();
+    await expect(page.locator('[data-diet="meatless"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-group="To try"]')).toBeHidden();
+    const meatless = await rows.count();
+    expect(meatless).toBeGreaterThan(0);
+    await expect(page.locator('.rows li[data-meatless="false"]:visible')).toHaveCount(0);
+    await expect(page.locator('.rows li', { hasText: 'Falafel' })).toBeVisible();
+    await expect(page.locator('.rows li', { hasText: 'Chili (Super Bowl)' })).toBeHidden();
+
+    await page.locator('[data-diet="meat"]').click();
+    await expect(page.locator('.rows li[data-meatless="true"]:visible')).toHaveCount(0);
+    expect(meatless + await rows.count()).toBe(data.length);
+
+    // combines with category and search
+    await page.locator('[data-cat="Dessert"]').click();
+    await expect(page.locator('[data-empty]')).toBeVisible();
+    await page.locator('[data-diet="meatless"]').click();
+    await expect(page.locator('[data-group="Dessert"]')).toBeVisible();
+    await page.locator('[data-cat="All"]').click();
+    await page.fill('#q', 'soup');
+    for (const t of await rows.allInnerTexts()) expect(t.toLowerCase()).toContain('soup');
+    await expect(page.locator('.rows li', { hasText: 'Tomato Soup' })).toBeVisible();
+    await expect(page.locator('.rows li', { hasText: 'Pork Noodle Soup' })).toBeHidden();
+
+    await page.locator('[data-diet="any"]').click();
+    await expect(page.locator('.rows li', { hasText: 'Pork Noodle Soup' })).toBeVisible();
+  });
+
   test('shows week and shopping tags', async ({ page }) => {
     await page.goto(`${STEW}.html`);
     await page.locator('[data-week]').click();

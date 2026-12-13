@@ -72,7 +72,7 @@ test('all recipe files load', () => { if (loadError) throw loadError; });
 describe('recipe files', () => {
   const { recipes, toTry } = loaded;
   const TOP_KEYS = new Set(['title', 'category', 'source', 'saved_copy', 'also', 'serves', 'serves_unit', 'default_scale',
-    'scale_note', 'ingredients', 'notes', 'questions', 'method', 'method_note', 'tags']);
+    'scale_note', 'ingredients', 'notes', 'questions', 'method', 'method_note', 'tags', 'meatless']);
   const ITEM_KEYS = new Set(['item', 'note', 'changed', 'scale', 'fixed']);
   const isUrl = (u) => typeof u === 'string' && /^https?:\/\/\S+$/.test(u);
   const strings = (v) => v === undefined || (Array.isArray(v) && v.every((s) => typeof s === 'string' && s.trim()));
@@ -84,6 +84,7 @@ describe('recipe files', () => {
       for (const k of Object.keys(r)) if (!k.startsWith('_')) assert.ok(TOP_KEYS.has(k), `unknown key "${k}" (typo?)`);
       assert.ok(typeof r.title === 'string' && r.title.trim(), 'title');
       assert.ok(CATEGORIES.includes(r.category), `category "${r.category}"`);
+      assert.equal(typeof r.meatless, 'boolean', 'needs "meatless: true" or "meatless: false"');
       assert.match(r._slug, /^[a-z0-9]+(-[a-z0-9]+)*$/, 'file name should be lowercase-with-dashes');
       if (r.source) {
         assert.ok(r.source.name, 'source needs a name');

@@ -3,6 +3,7 @@
   var S = window.RecipeStore;
   var q = document.getElementById('q');
   var cat = 'All';
+  var diet = 'any';
 
   function apply() {
     var term = (q.value || '').trim().toLowerCase();
@@ -11,7 +12,8 @@
       var inCat = cat === 'All' || g.dataset.group === cat;
       var n = 0;
       g.querySelectorAll('li').forEach(function (li) {
-        var hit = inCat && (!term || li.dataset.name.indexOf(term) !== -1);
+        var dietOk = diet === 'any' || (li.dataset.meatless !== undefined && (li.dataset.meatless === 'true') === (diet === 'meatless'));
+        var hit = inCat && dietOk && (!term || li.dataset.name.indexOf(term) !== -1);
         li.hidden = !hit;
         if (hit) n++;
       });
@@ -27,6 +29,14 @@
     b.addEventListener('click', function () {
       cat = b.dataset.cat;
       document.querySelectorAll('[data-cat]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      apply();
+    });
+  });
+
+  document.querySelectorAll('[data-diet]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      diet = b.dataset.diet;
+      document.querySelectorAll('[data-diet]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
       apply();
     });
   });

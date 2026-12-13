@@ -1,5 +1,6 @@
 title: Beef Stew
 category: Dinner
+meatless: false
 source: { name: Budget Bytes, url: "https://www.budgetbytes.com/beef-stew/" }
 serves: 6
 ingredients:

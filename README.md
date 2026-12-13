@@ -15,6 +15,7 @@ the site rebuilds by itself in about a minute.
 ```yaml
 title: West African Peanut Stew
 category: Dinner            # Dinner | Brunch & lunch | Drinks & snacks | Dessert
+meatless: true              # true or false: drives the Meat / Meatless filter (fish and meat broth count as meat)
 source: { name: Budget Bytes, url: "https://www.budgetbytes.com/african-peanut-stew-vegan/" }
 saved_copy: "https://drive.google.com/file/d/…/view"   # optional: links here instead of the url
 serves: 6                   # optional, at 1×

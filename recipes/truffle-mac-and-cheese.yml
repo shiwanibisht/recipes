@@ -1,5 +1,6 @@
 title: Truffle Mac & Cheese
 category: Dinner
+meatless: true
 source: { name: Tasty, url: "https://tasty.co/recipe/truffle-mac-n-cheese" }
 serves: 3
 ingredients:

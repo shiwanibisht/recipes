@@ -1,5 +1,6 @@
 title: Potato Soup (Loaded)
 category: Dinner
+meatless: false
 source: { name: Tasty, url: "https://tasty.co/recipe/slow-cooker-loaded-potato-soup" }
 serves: 6
 ingredients:

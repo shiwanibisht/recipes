@@ -1,5 +1,6 @@
 title: Sesame Beef
 category: Dinner
+meatless: false
 source: { name: Budget Bytes, url: "https://www.budgetbytes.com/slow-cooker-sesame-beef/" }
 serves: 6
 default_scale: 2

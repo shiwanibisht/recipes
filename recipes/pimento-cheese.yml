@@ -1,5 +1,6 @@
 title: Pimento Cheese
 category: Drinks & snacks
+meatless: true
 source: { name: Allrecipes, url: "https://www.allrecipes.com/recipe/189930/southern-pimento-cheese/" }
 serves: 12
 ingredients:

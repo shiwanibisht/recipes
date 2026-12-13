@@ -1,5 +1,6 @@
 title: Cajun Chicken Alfredo
 category: Dinner
+meatless: false
 source: { name: Tasty, url: "https://tasty.co/recipe/cajun-chicken-alfredo" }
 serves: 4
 ingredients:

@@ -1,5 +1,6 @@
 title: Butter Chicken
 category: Dinner
+meatless: false
 source: { name: Allrecipes, url: "http://allrecipes.com/recipe/212722/murgh-makhani-indian-butter-chicken/" }
 serves: 4
 ingredients:

@@ -1,5 +1,6 @@
 title: Quiche
 category: Dinner
+meatless: false
 source: { name: Allrecipes, url: "http://allrecipes.com/recipe/23389/easy-quiche/" }
 serves: 8
 ingredients:

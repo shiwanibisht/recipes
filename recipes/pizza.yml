@@ -1,5 +1,6 @@
 title: Pizza
 category: Dinner
+meatless: true
 source: { name: Bon Appétit (dough, modified), url: "https://www.bonappetit.com/recipe/grandma-style-pizza-dough" }
 serves: false
 ingredients:

@@ -1,5 +1,6 @@
 title: Oxtail
 category: Dinner
+meatless: false
 serves: false
 ingredients:
   - section: Produce

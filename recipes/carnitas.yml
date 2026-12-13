@@ -1,5 +1,6 @@
 title: Carnitas
 category: Dinner
+meatless: false
 source: { name: Allrecipes, url: "https://www.allrecipes.com/recipe/219048/pork-carnitas/" }
 serves: 12
 ingredients:

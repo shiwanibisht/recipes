@@ -196,11 +196,16 @@ function indexPage(recipes, toTry) {
 <button type="button" class="pill" data-cat="All" aria-pressed="true">All</button>
 ${groups.map((g) => `<button type="button" class="pill" data-cat="${esc(g.c)}" aria-pressed="false">${esc(g.c)}</button>`).join('\n')}
 </div>
+<div class="pills" role="group" aria-label="Meat or meatless">
+<button type="button" class="pill" data-diet="any" aria-pressed="true">Any</button>
+<button type="button" class="pill" data-diet="meat" aria-pressed="false">Meat</button>
+<button type="button" class="pill" data-diet="meatless" aria-pressed="false">Meatless</button>
+</div>
 </div>
 ${groups.map((g) => `<section class="group" data-group="${esc(g.c)}">
 <h2 class="label">${esc(g.c)} <span class="n">· <span data-n>${g.rs.length}</span></span></h2>
 <ul class="rows">
-${g.rs.map((r) => `<li data-name="${esc(r.title.toLowerCase())} ${esc((r.tags || []).join(' ').toLowerCase())}"><a href="${esc(r._slug)}.html"><span class="name">${esc(r.title)}</span><span class="tag" data-progress="${esc(r._slug)}" hidden></span></a></li>`).join('\n')}
+${g.rs.map((r) => `<li data-meatless="${r.meatless}" data-name="${esc(r.title.toLowerCase())} ${esc((r.tags || []).join(' ').toLowerCase())}"><a href="${esc(r._slug)}.html"><span class="name">${esc(r.title)}</span><span class="tag" data-progress="${esc(r._slug)}" hidden></span></a></li>`).join('\n')}
 </ul>
 </section>`).join('\n')}
 <p class="muted" data-empty hidden>Nothing matches that. Try one word, like “chicken”.</p>
@@ -258,6 +263,7 @@ export function loadRecipes(root = ROOT) {
     r._slug = f.replace(/\.ya?ml$/, '');
     if (!r.title) throw new Error(`${r._file}: missing title`);
     if (!CATEGORIES.includes(r.category)) throw new Error(`${r._file}: category must be one of ${CATEGORIES.join(', ')} (got "${r.category}")`);
+    if (typeof r.meatless !== 'boolean') throw new Error(`${r._file}: add "meatless: true" or "meatless: false"`);
     r._sections = recipeSections(r);
     return r;
   }).sort((a, b) => a.title.localeCompare(b.title));

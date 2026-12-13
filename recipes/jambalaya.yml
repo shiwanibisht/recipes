@@ -1,5 +1,6 @@
 title: Jambalaya
 category: Dinner
+meatless: false
 source: { name: Allrecipes, url: "https://www.allrecipes.com/recipe/214381/cindys-jambalaya/" }
 serves: 8
 default_scale: 2

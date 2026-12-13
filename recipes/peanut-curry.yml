@@ -1,5 +1,6 @@
 title: Peanut Curry
 category: Dinner
+meatless: false
 source: { name: Allrecipes (Chef John), url: "https://www.allrecipes.com/recipe/244979/chef-johns-peanut-curry-chicken/" }
 serves: 8
 ingredients:
