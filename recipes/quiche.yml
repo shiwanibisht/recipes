@@ -1,3 +1,21 @@
 title: Quiche
 category: Dinner
 source: { name: Allrecipes, url: "http://allrecipes.com/recipe/23389/easy-quiche/" }
+serves: 8
+ingredients:
+  - section: Meat
+    items:
+      - 1 cup cubed cooked ham
+  - section: Dairy & eggs
+    items:
+      - 2 cups milk
+      - 4 large eggs
+      - 1 cup grated Parmesan
+      - 8 oz shredded cheddar
+      - 1/4 cup butter
+  - section: Freezer
+    items:
+      - 1 (10 oz) package frozen chopped broccoli
+  - section: Pantry
+    items:
+      - 3/4 cup biscuit baking mix | Such as Bisquick
