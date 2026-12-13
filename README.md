@@ -43,11 +43,23 @@ method:
   the page address) and edit it.
 - Recipes we want to try live in [`to-try.yml`](to-try.yml).
 
-## Building locally (optional)
+## Building and testing locally (optional)
 
 ```sh
 npm install
-npm run build     # writes the site to _site/
+npm run build        # writes the site to _site/
+npm run test:unit    # checks every recipe file and the build (a few seconds)
+npx playwright install chromium   # once
+npm run test:e2e     # browser tests: shopping list, batch sizes, This week, home page
 ```
 
-Deploys run from `.github/workflows/pages.yml` on every push to `main`.
+## Deploys
+
+`.github/workflows/pages.yml` runs on every push to `main`:
+
+1. **Tests** – recipe-file checks, then browser tests on a phone-sized screen.
+2. **Build and deploy** – only if every test passed.
+
+If a test fails, the live site stays as it was. The failed run on the Actions tab
+says which recipe or feature broke (for example a typo like `notes:` inside an
+ingredient, or an unknown category). Pull requests run the tests without deploying.

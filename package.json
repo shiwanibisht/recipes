@@ -5,9 +5,15 @@
   "description": "Our recipes, with the changes we make, as a static site.",
   "scripts": {
     "build": "node build.mjs",
-    "serve": "node build.mjs && npx --yes http-server _site -p 8080"
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --test test/unit/*.test.mjs",
+    "test:e2e": "playwright test",
+    "serve": "node build.mjs && node test/serve.mjs"
   },
   "dependencies": {
     "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
   }
 }

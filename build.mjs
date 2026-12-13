@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const OUT = path.join(ROOT, '_site');
-const CATEGORIES = ['Dinner', 'Brunch & lunch', 'Drinks & snacks', 'Dessert'];
+const OUT_DEFAULT = path.join(ROOT, '_site');
+export const CATEGORIES = ['Dinner', 'Brunch & lunch', 'Drinks & snacks', 'Dessert'];
 const SCALES = [1, 1.5, 2, 3];
 
 const esc = (s) => String(s ?? '')
@@ -42,7 +42,7 @@ export function fmt(n) {
   return (whole ? String(whole) : '') + best[1] || '0';
 }
 
-function parseItem(raw, recipeFile) {
+export function parseItem(raw, recipeFile) {
   let o = typeof raw === 'string' ? { item: raw } : { ...raw };
   if (typeof o.item !== 'string') throw new Error(`${recipeFile}: ingredient needs an "item" text: ${JSON.stringify(raw)}`);
   let text = o.item.trim();
@@ -98,7 +98,7 @@ function qtyHtml(it) {
   return `<strong class="qty" data-q1="${it.q1 * it.mult}"${base2 != null ? ` data-q2="${base2}"` : ''}>${shown}</strong> `;
 }
 
-function recipeSections(r) {
+export function recipeSections(r) {
   const sections = (r.ingredients || []).map((sec) => {
     const items = (sec.items || []).map((raw) => parseItem(raw, r._file));
     return { title: sec.section || 'Ingredients', items };
@@ -113,7 +113,7 @@ function recipeSections(r) {
   return sections;
 }
 
-function recipePage(r) {
+export function recipePage(r) {
   const sections = r._sections;
   const total = sections.reduce((a, s) => a + s.items.length, 0);
   const scalable = sections.some((s) => s.items.some((it) => it.q1 != null));
@@ -227,7 +227,7 @@ function weekPage() {
   return page({ title: 'This week', body, script: ['store.js', 'week.js'] });
 }
 
-function recipeData(recipes) {
+export function recipeData(recipes) {
   return recipes.filter((r) => r._sections.some((s) => s.items.length)).map((r) => ({
     slug: r._slug,
     title: r.title,
@@ -249,8 +249,8 @@ function recipeData(recipes) {
 }
 
 // ---- main ---------------------------------------------------------------
-function build() {
-  const dir = path.join(ROOT, 'recipes');
+export function loadRecipes(root = ROOT) {
+  const dir = path.join(root, 'recipes');
   const files = fs.readdirSync(dir).filter((f) => /\.ya?ml$/.test(f)).sort();
   const recipes = files.map((f) => {
     const r = yaml.load(fs.readFileSync(path.join(dir, f), 'utf8')) || {};
@@ -261,8 +261,13 @@ function build() {
     r._sections = recipeSections(r);
     return r;
   }).sort((a, b) => a.title.localeCompare(b.title));
-  const toTryPath = path.join(ROOT, 'to-try.yml');
+  const toTryPath = path.join(root, 'to-try.yml');
   const toTry = fs.existsSync(toTryPath) ? yaml.load(fs.readFileSync(toTryPath, 'utf8')) || [] : [];
+  return { recipes, toTry };
+}
+
+export function build(OUT = OUT_DEFAULT, { quiet = false } = {}) {
+  const { recipes, toTry } = loadRecipes();
 
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
@@ -273,7 +278,9 @@ function build() {
   fs.writeFileSync(path.join(OUT, 'recipes.json'), JSON.stringify(recipeData(recipes)));
   fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
   const missing = recipes.filter((r) => !(r.ingredients || []).length).map((r) => r._slug);
-  console.log(`Built ${recipes.length} recipes into _site/` + (missing.length ? `\nNo ingredients yet: ${missing.join(', ')}` : ''));
+  if (!quiet) console.log(`Built ${recipes.length} recipes into ${path.relative(ROOT, OUT) || '.'}/` + (missing.length ? `\nNo ingredients yet: ${missing.join(', ')}` : ''));
+  return { recipes, toTry };
 }
 
-build();
+// Run the build when called directly (node build.mjs), not when imported by tests.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) build();
