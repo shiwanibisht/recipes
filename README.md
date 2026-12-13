@@ -2,7 +2,7 @@
 
 The recipes we cook again, with the changes we make. Each recipe page has a
 shopping list you can tick off while you shop. Ticks are saved in your browser
-for that recipe and clear 24 hours after the first tick.
+for that recipe and clear 4 days after the first tick.
 
 ## Editing a recipe
 

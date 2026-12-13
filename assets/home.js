@@ -1,6 +1,6 @@
 // Home page: search, category filter, and "Shopping 3/14" tags for lists in progress.
 (function () {
-  var DAY = 24 * 60 * 60 * 1000;
+  var KEEP = 4 * 24 * 60 * 60 * 1000; // must match recipe.js
   var q = document.getElementById('q');
   var cat = 'All';
 
@@ -36,7 +36,7 @@
       var s = null;
       try { s = JSON.parse(localStorage.getItem('recipe-checks:' + el.dataset.progress) || 'null'); } catch (e) {}
       var n = s && s.checked ? Object.keys(s.checked).length : 0;
-      if (s && s.startedAt && Date.now() - s.startedAt < DAY && n) {
+      if (s && s.startedAt && Date.now() - s.startedAt < KEEP && n) {
         el.textContent = 'Shopping ' + n + (s.total ? '/' + s.total : '');
         el.hidden = false;
       } else el.hidden = true;

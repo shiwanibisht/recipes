@@ -1,6 +1,6 @@
-// Shopping list: scaling + ticks saved per recipe in this browser for 24 hours.
+// Shopping list: scaling + ticks saved per recipe in this browser for 4 days.
 (function () {
-  var DAY = 24 * 60 * 60 * 1000;
+  var KEEP = 4 * 24 * 60 * 60 * 1000; // how long ticks last after the first one
   var body = document.body;
   var slug = body.dataset.slug;
   var key = 'recipe-checks:' + slug;
@@ -19,8 +19,8 @@
   function load() {
     try {
       var s = JSON.parse(localStorage.getItem(key) || 'null');
-      if (s && s.startedAt && Date.now() - s.startedAt < DAY) return s;
-      if (s && !s.startedAt && s.savedAt && Date.now() - s.savedAt < DAY) return s;
+      if (s && s.startedAt && Date.now() - s.startedAt < KEEP) return s;
+      if (s && !s.startedAt && s.savedAt && Date.now() - s.savedAt < KEEP) return s;
       localStorage.removeItem(key);
     } catch (e) {}
     return { checked: {}, startedAt: null, scale: defScale };
@@ -38,7 +38,7 @@
     } catch (e) {}
   }
 
-  function expired() { return state.startedAt && Date.now() - state.startedAt >= DAY; }
+  function expired() { return state.startedAt && Date.now() - state.startedAt >= KEEP; }
 
   function render() {
     if (expired()) { state.checked = {}; state.startedAt = null; save(); }
@@ -63,9 +63,10 @@
     var exp = document.querySelector('[data-expiry]');
     if (exp) {
       if (state.startedAt) {
-        var hrs = Math.max(1, Math.ceil((state.startedAt + DAY - Date.now()) / 3600000));
-        exp.textContent = 'in ' + hrs + (hrs === 1 ? ' hour' : ' hours');
-      } else exp.textContent = '24 hours after your first tick';
+        var hrs = Math.max(1, Math.ceil((state.startedAt + KEEP - Date.now()) / 3600000));
+        if (hrs > 24) { var days = Math.round(hrs / 24); exp.textContent = 'in ' + days + (days === 1 ? ' day' : ' days'); }
+        else exp.textContent = 'in ' + hrs + (hrs === 1 ? ' hour' : ' hours');
+      } else exp.textContent = '4 days after your first tick';
     }
   }
 

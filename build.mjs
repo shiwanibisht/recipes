@@ -139,7 +139,7 @@ ${sections.map((s) => `<h3>${esc(s.title)}</h3>
 <ul class="items">
 ${s.items.map((it) => `<li><label class="item"><input type="checkbox" data-id="${esc(it.id)}"><span class="text"><span class="line">${qtyHtml(it)}${esc(it.rest)}</span>${it.note ? `<span class="sub">${esc(it.note)}</span>` : ''}</span>${it.changed ? '<span class="dot" title="We change this from the original" aria-label="We change this from the original" role="img"></span>' : ''}</label></li>`).join('\n')}
 </ul>`).join('\n')}
-<div class="card-foot"><p>Ticks are saved on this device and clear <span data-expiry>24 hours after your first tick</span>.</p><button type="button" class="btn" data-clear>Clear list</button></div>
+<div class="card-foot"><p>Ticks are saved on this device and clear <span data-expiry>4 days after your first tick</span>.</p><button type="button" class="btn" data-clear>Clear list</button></div>
 </section>`;
   }
 
