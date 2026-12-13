@@ -1,6 +1,28 @@
 title: Green Curry Glazed Tofu
 category: Dinner
 source: { name: NYT Cooking, url: "https://cooking.nytimes.com/recipes/1023248-green-curry-glazed-tofu" }
+serves: 2
+ingredients:
+  - section: Produce
+    items:
+      - 1 lime | For 2 Tbsp juice
+  - section: Freezer
+    items:
+      - item: 2 cups frozen vegetables
+        note: Frozen was fine. H-Mart has snow peas.
+        changed: true
+  - section: Tofu
+    items:
+      - 1 (14–16 oz) block extra-firm tofu
+  - section: Pantry & cans
+    items:
+      - 1 (14 oz) can full-fat coconut milk | We want to try using less
+      - 3-4 Tbsp Thai green curry paste
+      - rice | For serving
+  - section: Check the pantry
+    items:
+      - 1 Tbsp neutral or coconut oil, plus more
+      - kosher salt
 notes:
   - We used frozen veggies, which was fine. H-Mart has snow peas.
 questions:
