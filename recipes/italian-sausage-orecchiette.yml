@@ -1,5 +1,24 @@
 title: Italian Sausage Orecchiette
 category: Dinner
 source: { name: Allrecipes, url: "https://www.allrecipes.com/recipe/239047/one-pan-orecchiette-pasta/" }
+serves: 2
+ingredients:
+  - section: Produce
+    items:
+      - 1/2 onion
+  - section: Meat
+    items:
+      - 8 oz spicy Italian sausage
+  - section: Dairy
+    items:
+      - 1/4 cup finely grated Parmigiano-Reggiano
+  - section: Pantry
+    items:
+      - 3 1/2 cups low-sodium chicken broth
+      - 1 1/4 cups orecchiette pasta, dry
+  - section: Check the pantry
+    items:
+      - 2 Tbsp olive oil
+      - salt
 notes:
-  - We leave out the greens (arugula).
+  - We leave out the greens (arugula), so they're not on the shopping list.
