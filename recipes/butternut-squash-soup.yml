@@ -1,5 +1,23 @@
 title: Butternut Squash Soup
 category: Dinner
 source: { name: Allrecipes, url: "http://allrecipes.com/recipe/12974/butternut-squash-soup/" }
+serves: 6
+ingredients:
+  - section: Produce
+    items:
+      - 6 cups peeled, cubed butternut squash | About 1 medium squash
+      - 6 Tbsp chopped onion | About ½ onion
+  - section: Dairy
+    items:
+      - 4 Tbsp margarine (or butter)
+      - item: 1 (8 oz) package cream cheese
+        note: Half of the original 2 packages
+        changed: true
+  - section: Check the pantry
+    items:
+      - 4 cubes chicken bouillon
+      - 1/2 tsp dried marjoram
+      - 1/4 tsp ground black pepper
+      - 1/8 tsp ground cayenne
 notes:
   - Use half the cream cheese, not all of it.
