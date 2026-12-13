@@ -1,6 +1,35 @@
 title: Marrakesh Curry
 category: Dinner
 source: { name: Allrecipes, url: "https://www.allrecipes.com/recipe/13988/marrakesh-vegetable-curry/" }
+serves: 6
+ingredients:
+  - section: Produce
+    items:
+      - 1 sweet potato
+      - 1 medium eggplant
+      - 1 green bell pepper
+      - 1 red bell pepper
+      - 2 carrots
+      - 1 onion
+      - 3 cloves garlic
+      - 1 zucchini
+      - 10 oz spinach
+  - section: Pantry & cans
+    items:
+      - item: 1 (15 oz) can garbanzo beans
+        note: Maybe add a second can
+        changed: true
+      - 2 Tbsp raisins | Keep them
+      - 1 cup orange juice
+  - section: Check the pantry
+    items:
+      - 6 Tbsp olive oil
+      - 1 tsp ground turmeric
+      - 1 Tbsp curry powder
+      - 1 tsp ground cinnamon
+      - 3/4 Tbsp sea salt
+      - 3/4 tsp cayenne
 notes:
   - Add enough water to cover what's in the pot. You can top it up halfway through cooking.
-  - You can skip the almonds. Maybe add more chickpeas. Maybe keep the raisins.
+  - We skip the almonds, so they're not on the shopping list.
+  - Maybe add more chickpeas. Maybe keep the raisins.
