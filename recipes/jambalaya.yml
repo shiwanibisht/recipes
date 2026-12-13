@@ -1,5 +1,31 @@
 title: Jambalaya
 category: Dinner
 source: { name: Allrecipes, url: "https://www.allrecipes.com/recipe/214381/cindys-jambalaya/" }
+serves: 8
+default_scale: 2
+scale_note: We make 2× for two people for a week.
+ingredients:
+  - section: Produce
+    items:
+      - 1 large onion
+      - 1 cup chopped green bell pepper | About 1 pepper
+      - 1 cup chopped celery | About 2 stalks
+      - 1 Tbsp minced garlic | About 3 cloves
+  - section: Meat
+    items:
+      - 1/2 lb smoked sausage | Such as Conecuh
+  - section: Pantry & cans
+    items:
+      - 1 cup white rice, dry
+      - 1 (14.5 oz) can diced tomatoes
+      - 2 cups chicken broth
+  - section: Check the pantry
+    items:
+      - 1 Tbsp olive oil
+      - 1/2 tsp Cajun seasoning
+      - 3 bay leaves
+      - 1/4 tsp dried thyme
+      - salt
 notes:
+  - We leave out the shrimp, so it's not on the shopping list.
   - Probably make 2× for two people for a week.
