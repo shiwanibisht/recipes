@@ -34,6 +34,7 @@ h2 { margin: 0 0 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.01e
 .links { margin: 0; font-size: 15px; font-weight: 500; color: var(--muted); }
 .muted { margin: 0; color: var(--muted); }
 .small { font-size: 14px; }
+.makes { color: var(--ink); font-weight: 600; }
 
 .scale { display: flex; flex-direction: column; gap: 10px; }
 .scale h2 { margin: 0; }
